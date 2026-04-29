@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Srilaxmi Kasarla – Data Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0B0F1A;--surface:#111827;--card:#161E2E;--border:#1E2C42;
+    --accent:#38BDF8;--accent2:#818CF8;--green:#34D399;--text:#F1F5F9;--muted:#94A3B8;
+  }
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7}
+  a{color:var(--accent);text-decoration:none}
+  nav{position:sticky;top:0;z-index:100;background:rgba(11,15,26,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;justify-content:space-between;align-items:center;height:56px}
+  .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:-.3px;color:var(--text)}
+  .nav-links{display:flex;gap:1.5rem}
+  .nav-links a{font-size:13px;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .hero{padding:5rem 2rem 3.5rem;max-width:860px;margin:0 auto}
+  .hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);color:var(--accent);font-size:12px;padding:4px 12px;border-radius:20px;margin-bottom:1.5rem}
+  .hero-tag span{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:1rem}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-sub{font-size:1rem;color:var(--muted);max-width:560px;margin-bottom:2rem}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:10px 22px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+  .btn-primary{background:var(--accent);color:#0B0F1A}
+  .btn-primary:hover{opacity:.85}
+  .btn-outline{border:1px solid var(--border);color:var(--muted);background:transparent}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  .stats{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem;display:flex;justify-content:center;gap:0}
+  .stat{flex:1;max-width:200px;text-align:center;padding:0 1.5rem;border-right:1px solid var(--border)}
+  .stat:last-child{border-right:none}
+  .stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--accent)}
+  .stat-label{font-size:12px;color:var(--muted);margin-top:2px}
+  section{max-width:860px;margin:0 auto;padding:3rem 2rem}
+  h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px}
+  h2::before{content:'';display:inline-block;width:4px;height:22px;background:linear-gradient(var(--accent),var(--accent2));border-radius:2px}
+  .skill-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .skill-chip{background:var(--card);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:12px;color:var(--muted);transition:all .2s}
+  .skill-chip:hover{border-color:var(--accent);color:var(--accent)}
+  .skill-chip.hot{border-color:rgba(56,189,248,.3);color:var(--accent)}
+  .exp-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;transition:border-color .2s}
+  .exp-card:hover{border-color:rgba(129,140,248,.4)}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6rem;flex-wrap:wrap;gap:.5rem}
+  .exp-company{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700}
+  .exp-badge{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);color:var(--green);font-size:11px;padding:3px 10px;border-radius:20px}
+  .exp-role{color:var(--accent);font-size:13px;font-weight:500;margin-bottom:.3rem}
+  .exp-date{font-size:12px;color:var(--muted)}
+  .exp-bullets{margin-top:.8rem;padding-left:1rem}
+  .exp-bullets li{font-size:13px;color:var(--muted);margin-bottom:4px}
+  .exp-bullets li::marker{color:var(--accent2)}
+  .proj-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all .2s}
+  .proj-card:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px)}
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+  .proj-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.4rem}
+  .proj-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:.8rem}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .proj-tag{background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.2);color:var(--accent2);font-size:11px;padding:2px 9px;border-radius:12px}
+  .edu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
+  .edu-school{font-weight:500;font-size:14px}
+  .edu-degree{font-size:12px;color:var(--muted);margin-top:2px}
+  .edu-year{font-size:12px;color:var(--accent);font-family:'Syne',sans-serif;font-weight:700}
+  .contact-row{display:flex;flex-wrap:wrap;gap:12px}
+  .contact-link{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);padding:10px 18px;border-radius:8px;font-size:13px;color:var(--muted);transition:all .2s;text-decoration:none}
+  .contact-link:hover{border-color:var(--accent);color:var(--accent)}
+  footer{text-align:center;padding:2rem;font-size:12px;color:var(--muted);border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SK</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag"><span></span> Open to opportunities</div>
+  <h1>Srilaxmi<br><span class="grad">Kasarla</span></h1>
+  <p class="hero-sub">Data Engineer &middot; 5 years building ETL pipelines, cloud data platforms, and real-time streaming systems across AWS, Azure &amp; GCP.</p>
+  <div class="hero-btns">
+    <a class="btn btn-primary" href="mailto:laxmisrikasarla@gmail.com">Get in touch</a>
+    <a class="btn btn-outline" href="https://linkedin.com/in/srilaxmikasarla" target="_blank">LinkedIn &#8599;</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years experience</div></div>
+  <div class="stat"><div class="stat-num">2TB+</div><div class="stat-label">Data processed</div></div>
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">Cloud platforms</div></div>
+  <div class="stat"><div class="stat-num">MS</div><div class="stat-label">Computer Science</div></div>
+</div>
+
+<section id="skills">
+  <h2>Tech stack</h2>
+  <div class="skill-grid">
+    <span class="skill-chip hot">Python</span>
+    <span class="skill-chip hot">Apache Spark</span>
+    <span class="skill-chip hot">Kafka</span>
+    <span class="skill-chip hot">AWS</span>
+    <span class="skill-chip hot">Azure Data Factory</span>
+    <span class="skill-chip hot">Snowflake</span>
+    <span class="skill-chip hot">Databricks</span>
+    <span class="skill-chip">SQL / T-SQL</span>
+    <span class="skill-chip">PySpark</span>
+    <span class="skill-chip">Airflow</span>
+    <span class="skill-chip">PostgreSQL</span>
+    <span class="skill-chip">MongoDB</span>
+    <span class="skill-chip">Terraform</span>
+    <span class="skill-chip">Docker</span>
+    <span class="skill-chip">Kubernetes</span>
+    <span class="skill-chip">Power BI</span>
+    <span class="skill-chip">Tableau</span>
+    <span class="skill-chip">AWS Kinesis</span>
+    <span class="skill-chip">Azure Event Hubs</span>
+    <span class="skill-chip">Hadoop</span>
+    <span class="skill-chip">Hive</span>
+    <span class="skill-chip">CI/CD</span>
+    <span class="skill-chip">Shell Scripting</span>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">SoFi Technologies</div>
+        <div class="exp-role">Data Engineer</div>
+        <div class="exp-date">Apr 2024 &ndash; Present &middot; San Francisco, CA</div>
+      </div>
+      <span class="exp-badge">Current</span>
+    </div>
+    <ul class="exp-bullets">
+      <li>Led data migration from Oracle, SQL Server, DB2, MongoDB to Azure Data Lake using ADF &amp; SSIS</li>
+      <li>Configured Spark clusters to process 2+ TB datasets; built PySpark transformation jobs</li>
+      <li>Developed Azure Functions connecting media APIs (Twitter, Facebook, Instagram) to Azure DWH</li>
+      <li>Implemented trigger-based cost optimization with Azure Logic Apps across Web Jobs &amp; Data Factories</li>
+    </ul>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">New Horizon Technologies</div>
+        <div class="exp-role">Data Engineer</div>
+        <div class="exp-date">Nov 2021 &ndash; Apr 2023 &middot; Hyderabad, India</div>
+      </div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Built scalable ETL pipelines using Python, Snowflake (SnowSQL), and AWS (EC2, S3, Lambda, Athena)</li>
+      <li>Designed Star Schema, Snowflake Schema, and SCD data models</li>
+      <li>Built secure AWS infrastructure using VPC, IAM, Security Groups &amp; Direct Connect</li>
+      <li>Performed statistical analysis on healthcare datasets using MapReduce programs</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-title">AI-Powered Theft Detection System</div>
+      <div class="proj-desc">Scalable data pipelines for retail theft detection. Processed 27K+ surveillance incident records supporting ML-driven behavior classification and anomaly detection.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">Django</span>
+        <span class="proj-tag">REST APIs</span>
+        <span class="proj-tag">Docker</span>
+        <span class="proj-tag">SQL</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-title">Real-Time Media Analytics Pipeline</div>
+      <div class="proj-desc">Integrated social media APIs (Twitter, Facebook, Instagram, DoubleClick) into Azure Data Warehouse &amp; Cosmos DB using Azure Functions and Web Jobs.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Azure Functions</span>
+        <span class="proj-tag">Cosmos DB</span>
+        <span class="proj-tag">REST APIs</span>
+        <span class="proj-tag">Azure DWH</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-title">Healthcare Data Platform</div>
+      <div class="proj-desc">Statistical analysis on healthcare datasets using Python. Developed MapReduce programs for large-scale processing and fine-grained S3 access control using Lambda + DynamoDB.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">Hadoop</span>
+        <span class="proj-tag">AWS Lambda</span>
+        <span class="proj-tag">DynamoDB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="edu-card">
+    <div>
+      <div class="edu-school">William Jessup University</div>
+      <div class="edu-degree">M.S. Computer Science</div>
+    </div>
+    <div class="edu-year">2024&ndash;2025</div>
+  </div>
+  <div class="edu-card">
+    <div>
+      <div class="edu-school">Vaagdevi Degree &amp; PG College</div>
+      <div class="edu-degree">B.S. Computer Science</div>
+    </div>
+    <div class="edu-year">2018&ndash;2021</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-row">
+    <a class="contact-link" href="mailto:laxmisrikasarla@gmail.com">&#9993; laxmisrikasarla@gmail.com</a>
+    <a class="contact-link" href="tel:4083960040">&#128222; 408-396-0040</a>
+    <a class="contact-link" href="https://linkedin.com/in/srilaxmikasarla" target="_blank">in linkedin.com/in/srilaxmikasarla</a>
+  </div>
+</section>
+
+<footer>Built with GitHub Pages &middot; Srilaxmi Kasarla &middot; 2025</footer>
+
+</body>
+</html>
